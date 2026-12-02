@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="292" viewBox="0 0 1100 292" role="img" aria-labelledby="title desc">
+  <title id="title">二稿 · SECOND DRAFT LAB</title>
+  <desc id="desc">米白色刊头上并排摆着两页稿纸，朱红色铅笔往页边写下一句批注。</desc>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.8" fill="#d4c4a7"/></pattern>
+    <style>
+      .pencil{stroke-dasharray:260;animation:edit 7s ease-in-out infinite}
+      @keyframes edit{0%,15%{stroke-dashoffset:260}70%,100%{stroke-dashoffset:0}}
+      @media(prefers-reduced-motion:reduce){.pencil{animation:none}}
+    </style>
+  </defs>
+  <rect width="1100" height="292" rx="14" fill="#f4efdf"/>
+  <rect x="624" width="476" height="292" fill="url(#grid)"/>
+  <path d="M38 27h1024M38 265h1024" stroke="#536454" stroke-width="1.5"/>
+  <g font-family="Georgia,'Songti SC','Noto Serif CJK SC',serif" fill="#1e382f">
+    <text x="54" y="73" font-family="monospace" font-size="17" letter-spacing="3">7insidefragr / WRITING TOOLS</text>
+    <text x="48" y="181" font-size="102" font-weight="bold" letter-spacing="12">二稿</text>
+    <text x="55" y="234" font-size="35" font-style="italic">Second Draft Lab</text>
+  </g>
+  <g transform="translate(643,60) rotate(-8 117 89)">
+    <rect x="0" y="0" width="174" height="168" rx="2" fill="#dfd9c5" stroke="#7f8b78" stroke-width="2"/>
+    <path d="M20 30h95m-95 20h128m-128 20h111m-111 20h125m-125 20h98m-98 20h114" fill="none" stroke="#8c9785" stroke-width="3"/>
+  </g>
+  <g transform="translate(762,45) rotate(5 110 98)">
+    <rect width="205" height="193" rx="2" fill="#fffaf0" stroke="#405848" stroke-width="2"/>
+    <text x="21" y="36" fill="#3f5949" font-family="Georgia,serif" font-size="20" font-style="italic">Manuscript</text>
+    <path d="M24 61h145m-145 16h117m-117 16h153m-153 26h139m-139 16h145m-145 16h88" fill="none" stroke="#92a18e" stroke-width="3"/>
+    <path class="pencil" d="M95 93q50-8 86-1m-117 45q19 10 49 3m7 12 11-16 7 14m5 6q19 12 44-1" fill="none" stroke="#af452f" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+</svg>

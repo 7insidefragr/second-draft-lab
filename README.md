@@ -1,54 +1,65 @@
-# 二稿 · Second Draft Lab
+<p align="center"><img src="assets/masthead.svg" width="1100" alt="二稿 · Second Draft Lab，7insidefragr 的中文写作实验室"></p>
 
-一个给中文短文做盲读的写作实验室。同一道题，先看两篇文章，选出你愿意留下的一篇，再揭晓哪篇经过修改。你的评语能成为下一轮的候选写作规则。
+<p align="center"><strong>写一篇，改一篇。并排读过，再决定留哪一篇。</strong></p>
 
-**[读一组真实样稿：照相馆的最后一张证件照 →](examples/reading.md)**
+<p align="center">
+  <a href="https://github.com/7insidefragr/second-draft-lab/actions/workflows/test.yml"><img src="https://github.com/7insidefragr/second-draft-lab/actions/workflows/test.yml/badge.svg" alt="自动测试结果"></a>
+  <a href="docs/usage.md"><img src="https://img.shields.io/badge/Python-3.9%2B-345345?logo=python&amp;logoColor=white" alt="Python 3.9 及以上"></a>
+  <a href="docs/rsi.md"><img src="https://img.shields.io/badge/RSI-读者盲评-a24e38" alt="RSI 规则实验"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-685844" alt="MIT 许可"></a>
+</p>
 
-## 先读一组
+<p align="center"><a href="examples/reading.md"><strong>读本期双稿</strong></a>　 · 　<a href="docs/usage.md">开始写作</a>　 · 　<a href="docs/rsi.md">RSI 实验手册</a></p>
 
-只需 Python 3.9 或更新版本。离线示例无需账号，也不调用模型。
+---
 
-```sh
+## 本期双稿　·　先到的人
+
+> “头回来等你，她坐那摞《故事会》，把底下两本坐成了扇子。”亭里的邵姨说，“第二个礼拜，她妈就给提了一把来。”
+
+县城最后一个报刊亭要拆了。来接女儿的父亲，看见她正教人怎么收一把旧折椅。两份稿子分别是 **743 字和 737 字**。编辑只动了结尾前的一处细节，你能读出来吗？
+
+**[进入阅稿室，读完整的 A / B 两稿 →](examples/reading.md)**
+
+## 写你想写的篇幅
+
+**二稿**是 7insidefragr 开发的中文写作与改稿工具。一个作者写初稿，一个编辑留下可核对原句的意见，再把稿子交回作者修订。你来做最后的读者。初稿、改稿和评语都保存在自己的电脑上。
+
+| 想写什么 | 可从这里试起 |
+| :--- | :--- |
+| 一件小事，一段现场 | **150 字** · 随笔 |
+| 一个决定，以及它的后果 | **900 字** · 故事 |
+| 一个判断，几层理由 | **1800 字** · 评论 |
+| 一个人在几个场景里的变化 | **3000 字** · 人物记述 |
+
+目标可以在 **50–5000 字**间自行指定。生成后统计正文字数，偏离目标超过 20% 时会做一次篇幅校正。
+
+```bash
 git clone https://github.com/7insidefragr/second-draft-lab.git
 cd second-draft-lab
 python3 lab.py demo
 ```
 
-## 用自己的题目写
+上面三行就能离线试读。登录 Codex CLI 后，可以开始写自己的题目：
 
-真实生成使用已登录的 [Codex CLI](https://github.com/openai/codex)，需要账号能调用 `gpt-6.2-astra`。默认推理档位为 `xhigh`。先运行 `codex login` 完成登录，然后在项目目录执行：
-
-```sh
-python3 lab.py write '虚构短文：夏天结束那天，游泳馆开始给空池刷漆'
-python3 lab.py show 1
-python3 lab.py vote 1 B --why '池底新刷的浅蓝色比直接说舍不得更有感觉'
+```bash
+python3 lab.py write '虚构：车站的钟慢了七分钟，只有卖豆浆的人知道' --length 1200 --form 故事
 ```
 
-编号以命令实际输出为准。A、B 每次随机排列，选择也可以填 `tie`。初稿逐字使用上游提示词和 60 篇范例，只传入主题。第二次调用请编辑指出最该留、最该改的地方；第三次调用把便条交给作者写出二稿。原稿保留。投票后揭晓。新手可以直接从这里开始使用。
+## RSI　·　让一条编辑意见接受下一篇的检验
 
-## 让偏好经过检验
+比如有读者说：“我喜欢他把钥匙又放下的动作，后面那句解释可以删。”这条意见在一个故事里管用，换成一篇评论，删掉解释可能刚好删掉了论据。
 
-同一个人至少读过两个不同创作题并给出理由后，运行 `propose`。模型从最近最多八条盲读反馈里提议一条规则，记录父版本和反馈编号。提议产生时，日常写作仍使用当前版本。
+二稿把这种偏好当作**候选规则**。你先读两道不同题目并投票；程序据此提出一个修改原则，在三个新题上每题盲读两次。第一轮失利时，下一轮会带着失利原因改写规则，再换题。六票中至少赢四票、每题至少赢一次，规则才进入待启用状态。
 
-```sh
-python3 lab.py propose
-python3 lab.py trial 2 '虚构短文：深夜停运前的最后一班电梯'
-python3 lab.py status
-python3 lab.py vote 3 A --why '最后那个动作在回应开头'
-python3 lab.py report 2
-python3 lab.py promote 2
+```bash
+python3 lab.py rsi start --rounds 2 --length 900 --form 故事
+python3 lab.py rsi step
+python3 lab.py rsi status
 ```
 
-以上编号仅作示意。一次 `trial` 用同一题目生成一份初稿和一张编辑便条，再分别用当前规则与候选规则改稿，共四次调用。换至少三个未用于创作的新题，每题独立生成、盲选两次。系统只计每题最早两次，平局计入分母。每题至少胜一次、总胜率至少三分之二，才允许手动启用。题目按标点、空白、大小写归一化去重；近义改写是否真的算新题，需要读者判断。
+每次 `step` 只推进一步，等待真人投票时会给出读稿编号。可以随时中断续跑、查每轮依据，或回退已启用的规则。完整操作与调用次数见 **[RSI 实验手册](docs/rsi.md)**。实验改进的是写作规则；是否越来越合你的口味，要看你自己的盲读记录。
 
-这是对**提示词和编辑偏好**的小步迭代。六票过线只是继续使用这条规则的理由。它不能证明文学质量全面提高。仓库没有预填胜率，也没有把模型的自评算作读者投票。
+---
 
-## 数据与复现
-
-默认用当前目录的 `.second-draft/lab.sqlite3` 保存原稿、二稿、读者选择、编辑便条、规则版本、模型与提示词摘要；该目录已加入 Git 忽略清单。调用模型时会发送本次题目及所需文字，学习规则时也会发送所选稿件和评语。公开样例使用虚构题目。可用 `python3 lab.py --db /path/to/lab.sqlite3 status` 指定数据库。中途失败不会写入半组读稿，重试会重新生成。
-
-```sh
-python3 -m unittest discover -s tests -v
-```
-
-代码采用 [MIT 许可](LICENSE)。原版猫 meme 提示词由上游作者提供，版本、校验和来源见 [归属说明](NOTICE.md)。
+由 [7insidefragr](https://github.com/7insidefragr) 维护　·　[使用指南](docs/usage.md)　·　[MIT 许可](LICENSE)　·　[版本与来源](NOTICE.md)

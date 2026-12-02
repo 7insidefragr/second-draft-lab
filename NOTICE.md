@@ -1,5 +1,7 @@
-## 原版基线
+# 来源与版本
 
-`vendor/cat-meme/cat-meme.md` 来自 [haodehaode378/cat-meme-generator-skill](https://github.com/haodehaode378/cat-meme-generator-skill/blob/29615e64822f6e19c899215730a9a6cfa77498dc/skills/cat-meme.md)，固定提交 `29615e64822f6e19c899215730a9a6cfa77498dc`。文件含原始指令及 60 篇范例，按原字节分发；原仓库的 MIT 许可附在 [vendor/cat-meme/LICENSE](vendor/cat-meme/LICENSE)。这些范例由上游收录。
+当前版本的写作指令、编辑流程、规则试验和主页图形由 7insidefragr 在本仓库维护，采用 [MIT 许可](LICENSE)。初稿、审读、修订、篇幅校正、规则学习的指令都可以在 [prompts](prompts/) 里查看。
 
-短文编辑流程、偏好验证、命令行、项目图形和公开试读由本项目提供。盲测方法参考了 [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) 对多次试验及人工判断的讨论。本项目自行设定启用门槛。
+[第一版实验](https://github.com/7insidefragr/second-draft-lab/tree/53a2dec001bf5e381466329d0e703698fe17fd1e)曾引用 [haodehaode378 的猫 meme 写作指南](https://github.com/haodehaode378/cat-meme-generator-skill)。当时分发的文件和许可保存在[该版本的归档目录](https://github.com/7insidefragr/second-draft-lab/tree/53a2dec001bf5e381466329d0e703698fe17fd1e/vendor/cat-meme)。第二版将初稿引擎替换为独立实现，安装和运行不再需要这些材料。
+
+关于多次试验和人工判断，参阅 [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)。本项目的字数区间、样本量和启用门槛是产品选择。
